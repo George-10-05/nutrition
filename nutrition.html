@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<title>健身營養計算器</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body {
+    font-family:"Microsoft JhengHei","PingFang TC","Heiti TC",Arial,sans-serif;
+    padding: 20px;
+    background-color: #f9f9f9;
+}
+h2 { text-align:center; }
+.food {
+    margin-bottom: 12px;
+}
+label {
+    display:block;
+    margin-bottom:4px;
+    font-weight:bold;
+}
+input[type=number] {
+    width: 100%;
+    padding: 10px;
+    font-size: 16px;
+    box-sizing: border-box;
+    border-radius: 6px;
+    border:1px solid #ccc;
+}
+button {
+    width: 100%;
+    padding: 12px;
+    font-size: 18px;
+    background-color: #4CAF50;
+    color:white;
+    border:none;
+    border-radius: 6px;
+    margin-top: 10px;
+}
+button:hover { background-color: #45a049; }
+#result {
+    margin-top: 20px;
+    font-size: 18px;
+    line-height: 1.6;
+    background-color:#fff;
+    padding:12px;
+    border-radius:6px;
+    box-shadow: 0 0 6px rgba(0,0,0,0.1);
+}
+</style>
+</head>
+
+<body>
+
+<h2>健身營養計算器</h2>
+
+<div class="food">
+<label>雞胸肉 (g)</label>
+<input id="chicken" type="number" value="0">
+</div>
+
+<div class="food">
+<label>豬里肌 (g)</label>
+<input id="pork" type="number" value="0">
+</div>
+
+<div class="food">
+<label>牛肉 (g)</label>
+<input id="beef" type="number" value="0">
+</div>
+
+<div class="food">
+<label>雞蛋 (g)</label>
+<input id="egg" type="number" value="0">
+</div>
+
+<div class="food">
+<label>豆干 (g)</label>
+<input id="dougan" type="number" value="0">
+</div>
+
+<div class="food">
+<label>嫩豆腐 (g)</label>
+<input id="tofu" type="number" value="0">
+</div>
+
+<div class="food">
+<label>板豆腐 (g)</label>
+<input id="firmtofu" type="number" value="0">
+</div>
+
+<div class="food">
+<label>蝦子 (g)</label>
+<input id="shrimp" type="number" value="0">
+</div>
+
+<div class="food">
+<label>鮭魚 (g)</label>
+<input id="salmon" type="number" value="0">
+</div>
+
+<div class="food">
+<label>鯖魚 (g)</label>
+<input id="mackerel" type="number" value="0">
+</div>
+
+<div class="food">
+<label>白飯 (g)</label>
+<input id="rice" type="number" value="0">
+</div>
+
+<div class="food">
+<label>高麗菜 (g)</label>
+<input id="cabbage" type="number" value="0">
+</div>
+
+<button onclick="calculate()">計算營養</button>
+
+<div id="result"></div>
+
+<script>
+function calculate(){
+
+let chicken = Number(document.getElementById("chicken").value)||0
+let pork = Number(document.getElementById("pork").value)||0
+let beef = Number(document.getElementById("beef").value)||0
+let egg = Number(document.getElementById("egg").value)||0
+let dougan = Number(document.getElementById("dougan").value)||0
+let tofu = Number(document.getElementById("tofu").value)||0
+let firmtofu = Number(document.getElementById("firmtofu").value)||0
+let shrimp = Number(document.getElementById("shrimp").value)||0
+let salmon = Number(document.getElementById("salmon").value)||0
+let mackerel = Number(document.getElementById("mackerel").value)||0
+let rice = Number(document.getElementById("rice").value)||0
+let cabbage = Number(document.getElementById("cabbage").value)||0
+
+// 每克營養值
+let protein =
+chicken*0.31 +
+pork*0.26 +
+beef*0.26 +
+egg*0.13 +
+dougan*0.19 +
+tofu*0.08 +
+firmtofu*0.10 +
+shrimp*0.24 +
+salmon*0.20 +
+mackerel*0.19 +
+rice*0.027 +
+cabbage*0.013
+
+let carbs =
+dougan*0.08 +
+tofu*0.02 +
+firmtofu*0.02 +
+rice*0.28 +
+cabbage*0.06
+
+let fat =
+chicken*0.036 +
+pork*0.035 +
+beef*0.10 +
+egg*0.11 +
+dougan*0.09 +
+tofu*0.048 +
+firmtofu*0.05 +
+shrimp*0.003 +
+salmon*0.13 +
+mackerel*0.14 +
+rice*0.003 +
+cabbage*0.001
+
+let calories = protein*4 + carbs*4 + fat*9
+
+document.getElementById("result").innerHTML =
+"蛋白質: " + protein.toFixed(1) + " g<br>" +
+"碳水: " + carbs.toFixed(1) + " g<br>" +
+"脂肪: " + fat.toFixed(1) + " g<br>" +
+"熱量: " + calories.toFixed(0) + " kcal"
+
+}
+</script>
+
+</body>
+</html>
